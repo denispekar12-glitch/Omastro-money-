@@ -42,7 +42,12 @@ class AuthViewModel : ViewModel() {
         viewModelScope.launch {
             _uiState.value = AuthUiState.Loading
             try {
-                val webClientId = context.getString(R.string.default_web_client_id)
+                val webClientIdResId = context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
+                if (webClientIdResId == 0) {
+                    _uiState.value = AuthUiState.Error("Конфігурація Google Sign-In (google-services.json) відсутня у цій збірці.")
+                    return@launch
+                }
+                val webClientId = context.getString(webClientIdResId)
                 val googleOption = GetSignInWithGoogleOption.Builder(webClientId)
                     .build()
 
