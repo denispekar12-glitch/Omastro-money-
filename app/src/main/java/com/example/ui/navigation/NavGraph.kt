@@ -16,6 +16,7 @@ import com.example.ui.ai.AiAdvisorScreen
 import com.example.ui.ai.AiAdvisorViewModel
 import com.example.ui.card.CardScreen
 import com.example.ui.envelopes.EnvelopesScreen
+import com.example.ui.github.GitHubScreen
 import com.example.ui.privatbank.PrivatBankScreen
 import com.example.ui.transactions.TransactionsScreen
 import com.example.ui.transfer.TransferScreen
@@ -27,6 +28,7 @@ sealed class Screen(val route: String, val title: String, val icon: ImageVector)
     data object Envelopes : Screen("envelopes", "Конверти", Icons.Default.Savings)
     data object Transactions : Screen("transactions", "Витрати", Icons.Default.ReceiptLong)
     data object Transfer : Screen("transfer", "Переказ", Icons.Default.Send)
+    data object GitHub : Screen("github", "GitHub", Icons.Default.Code)
     data object AiAdvisor : Screen("ai_advisor", "ШІ Радник", Icons.Default.AutoAwesome)
 }
 
@@ -60,7 +62,7 @@ fun MainAppScaffold(
         }
     }
 
-    val items = listOf(Screen.Card, Screen.PrivatBank, Screen.Envelopes, Screen.Transactions, Screen.Transfer, Screen.AiAdvisor)
+    val items = listOf(Screen.Card, Screen.PrivatBank, Screen.Envelopes, Screen.Transactions, Screen.Transfer, Screen.GitHub, Screen.AiAdvisor)
 
     Scaffold(
         bottomBar = {
@@ -141,6 +143,7 @@ fun MainAppScaffold(
                     }
                 }
             )
+            is Screen.GitHub -> GitHubScreen()
             is Screen.AiAdvisor -> {
                 val spendingSummary = transactions.joinToString("; ") { "${it.title}: ${it.amount}₴ (${it.type})" }
                 AiAdvisorScreen(
