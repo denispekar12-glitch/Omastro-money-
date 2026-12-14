@@ -3,6 +3,8 @@ package com.example.ui.card
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -48,7 +50,8 @@ fun CardScreen(
         "indigo" -> Brush.linearGradient(listOf(Color(0xFF4F46E5), Color(0xFF7C3AED)))
         "sunset" -> Brush.linearGradient(listOf(Color(0xFFEA580C), Color(0xFFDB2777)))
         "obsidian" -> Brush.linearGradient(listOf(Color(0xFF18181B), Color(0xFF3F3F46)))
-        else -> Brush.linearGradient(listOf(Color(0xFF059669), Color(0xFF0D9488))) // emerald
+        "privatbank" -> Brush.linearGradient(listOf(Color(0xFF16A34A), Color(0xFF15803D)))
+        else -> Brush.linearGradient(listOf(Color(0xFF059669), Color(0xFF0D9488)))
     }
 
     Scaffold(
@@ -56,6 +59,13 @@ fun CardScreen(
             TopAppBar(
                 title = { Text("Omastro Card", fontWeight = FontWeight.Bold) },
                 actions = {
+                    // Top Download / GitHub action button as requested by user
+                    IconButton(onClick = {
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/denispekar12-glitch/Omastro-money-"))
+                        context.startActivity(intent)
+                    }) {
+                        Icon(imageVector = Icons.Default.Download, contentDescription = "Download APK / GitHub", tint = MaterialTheme.colorScheme.primary)
+                    }
                     IconButton(onClick = { showThemeDialog = true }) {
                         Icon(imageVector = Icons.Default.Palette, contentDescription = "Design")
                     }
@@ -72,7 +82,40 @@ fun CardScreen(
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
             item {
-                Spacer(modifier = Modifier.height(8.dp))
+                // Top Banner for quick APK download / GitHub access
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(text = "Завантажити APK", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                            Text(text = "Отримайте актуальну версію для телефону", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f))
+                        }
+                        Button(
+                            onClick = {
+                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://ais-pre-36afaqaezu76l3jmcsxkmz-127378422364.europe-west1.run.app"))
+                                context.startActivity(intent)
+                            },
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Icon(imageVector = Icons.Default.Download, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text("Скачати")
+                        }
+                    }
+                }
+            }
+
+            item {
+                Spacer(modifier = Modifier.height(4.dp))
                 Text(text = "Загальний баланс", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(
                     text = currencyFormat.format(userAccount?.balance ?: 15000.0),
@@ -265,6 +308,7 @@ fun CardScreen(
                     Button(onClick = { onChangeTheme("indigo"); showThemeDialog = false }, modifier = Modifier.fillMaxWidth()) { Text("Індиго (Indigo)") }
                     Button(onClick = { onChangeTheme("sunset"); showThemeDialog = false }, modifier = Modifier.fillMaxWidth()) { Text("Захід сонця (Sunset)") }
                     Button(onClick = { onChangeTheme("obsidian"); showThemeDialog = false }, modifier = Modifier.fillMaxWidth()) { Text("Обсидіан (Obsidian)") }
+                    Button(onClick = { onChangeTheme("privatbank"); showThemeDialog = false }, modifier = Modifier.fillMaxWidth()) { Text("ПриватБанк (Privat24)") }
                 }
             },
             confirmButton = {
