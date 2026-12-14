@@ -1,0 +1,6 @@
+{
+  "name": "Omastro Money",
+  "description": "Personal finance management with virtual card, envelopes, P2P transfers, and AI financial advisor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

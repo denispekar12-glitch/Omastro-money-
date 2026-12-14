@@ -1,0 +1,37 @@
+{
+  "entities": {
+    "User": {
+      "collection": "users",
+      "document": "{userId}",
+      "allow": {
+        "read": "request.auth != null && request.auth.uid == userId",
+        "write": "request.auth != null && request.auth.uid == userId"
+      }
+    },
+    "Envelope": {
+      "collection": "users/{userId}/envelopes",
+      "document": "{envelopeId}",
+      "allow": {
+        "read": "request.auth != null && request.auth.uid == userId",
+        "write": "request.auth != null && request.auth.uid == userId"
+      }
+    },
+    "Transaction": {
+      "collection": "users/{userId}/transactions",
+      "document": "{transactionId}",
+      "allow": {
+        "read": "request.auth != null && request.auth.uid == userId",
+        "write": "request.auth != null && request.auth.uid == userId"
+      }
+    },
+    "Transfer": {
+      "collection": "transfers",
+      "document": "{transferId}",
+      "allow": {
+        "read": "request.auth != null && (request.auth.uid == resource.data.senderId || request.auth.uid == resource.data.recipientId)",
+        "create": "request.auth != null && request.auth.uid == request.resource.data.senderId",
+        "update": "request.auth != null && request.auth.uid == request.resource.data.senderId"
+      }
+    }
+  }
+}
