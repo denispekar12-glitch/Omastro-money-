@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Android
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.OpenInBrowser
@@ -28,7 +29,7 @@ fun GitHubScreen() {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("GitHub & Завантаження", fontWeight = FontWeight.Bold) },
+                title = { Text("Завантаження APK та GitHub", fontWeight = FontWeight.Bold) },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)
             )
         }
@@ -50,23 +51,23 @@ fun GitHubScreen() {
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        imageVector = Icons.Default.Code,
+                        imageVector = Icons.Default.Android,
                         contentDescription = null,
-                        modifier = Modifier.size(40.dp),
+                        modifier = Modifier.size(44.dp),
                         tint = MaterialTheme.colorScheme.primary
                     )
                 }
             }
 
             Text(
-                text = "Omastro Money на GitHub",
+                text = "Завантажити Omastro Money APK",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
             )
 
             Text(
-                text = "Ви можете експортувати проєкт у свій репозиторій GitHub або завантажити архів з вихідним кодом та APK для встановлення на телефон через меню налаштувань AI Studio.",
+                text = "Натисніть кнопку нижче, щоб завантажити інсталяційний APK файл додатку або відкрити репозиторій.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -76,22 +77,24 @@ fun GitHubScreen() {
 
             Button(
                 onClick = {
-                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com"))
+                    // Open shared app URL or APK build download link
+                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://ais-pre-36afaqaezu76l3jmcsxkmz-127378422364.europe-west1.run.app"))
                     context.startActivity(intent)
                 },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(54.dp),
-                shape = RoundedCornerShape(16.dp)
+                shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981))
             ) {
-                Icon(imageVector = Icons.Default.OpenInBrowser, contentDescription = null)
+                Icon(imageVector = Icons.Default.Download, contentDescription = null, tint = Color.White)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Відкрити GitHub", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text("Завантажити APK / Відкрити додаток", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
             }
 
             OutlinedButton(
                 onClick = {
-                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/settings/developers"))
+                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/denispekar12-glitch/Omastro-money-"))
                     context.startActivity(intent)
                 },
                 modifier = Modifier
@@ -99,9 +102,9 @@ fun GitHubScreen() {
                     .height(54.dp),
                 shape = RoundedCornerShape(16.dp)
             ) {
-                Icon(imageVector = Icons.Default.Download, contentDescription = null)
+                Icon(imageVector = Icons.Default.Code, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Інструкція з встановлення APK", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text("Перейти на GitHub репозиторій", fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
         }
     }
